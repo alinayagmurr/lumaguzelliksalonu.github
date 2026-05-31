@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luma Güzellik Salonu</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #fff7f3;
+      color: #333;
+    }
+
+    header {
+      background-color: #6b4f4f;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    nav {
+      background-color: #f1ded8;
+      padding: 12px;
+      text-align: center;
+    }
+
+    nav button {
+      margin: 5px;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      background-color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    nav button:hover,
+    nav button.active {
+      background-color: #6b4f4f;
+      color: white;
+    }
+
+    main {
+      width: 90%;
+      max-width: 1000px;
+      margin: 25px auto;
+    }
+
+    section {
+      display: none;
+      background-color: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.08);
+    }
+
+    section.active {
+      display: block;
+    }
+
+    h2 {
+      color: #6b4f4f;
+    }
+
+    .hero {
+      background-color: #f7e6df;
+      padding: 25px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .card {
+      border: 1px solid #e6cfc6;
+      border-radius: 8px;
+      padding: 15px;
+      background-color: #fffaf8;
+    }
+
+    .card button,
+    form button,
+    .hero button {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      background-color: #b66b61;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    label {
+      font-weight: bold;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 6px 0 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    .success {
+      color: green;
+      font-weight: bold;
+    }
+
+    .error {
+      color: red;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px;
+      background-color: #6b4f4f;
+      color: white;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 700px) {
+      .cards {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Luma Güzellik Salonu</h1>
+    <p>Güzellik, bakım ve randevu sitesi</p>
+  </header>
+
+  <nav>
+    <button class="active" onclick="sekmeAc('anasayfa', this)">Ana Sayfa</button>
+    <button onclick="sekmeAc('randevu', this)">Randevu Al</button>
+    <button onclick="sekmeAc('kampanyalar', this)">Kampanyalar</button>
+    <button onclick="sekmeAc('islemler', this)">İşlemler</button>
+    <button onclick="sekmeAc('iletisim', this)">İletişim</button>
+  </nav>
+
+  <main>
+    <section id="anasayfa" class="active">
+      <div class="hero">
+        <h2>Hoş Geldiniz</h2>
+        <p>
+          Luma Güzellik Salonu; cilt bakımı, lazer epilasyon, tırnak bakımı,
+          kaş-kirpik işlemleri ve makyaj hizmetleri sunar.
+        </p>
+        <button onclick="sekmeAc('randevu')">Hemen Randevu Al</button>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <h3>Hijyen</h3>
+          <p>İşlemler temiz ve düzenli ortamda yapılır.</p>
+        </div>
+
+        <div class="card">
+          <h3>Uzman Ekip</h3>
+          <p>Bakım işlemleri uzman kişiler tarafından uygulanır.</p>
+        </div>
+
+        <div class="card">
+          <h3>Kolay Randevu</h3>
+          <p>Formu doldurarak hızlıca randevu talebi oluşturabilirsiniz.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="randevu">
+      <h2>Randevu Formu</h2>
+
+      <form id="randevuFormu">
+        <label for="ad">Ad Soyad</label>
+        <input type="text" id="ad" name="ad" required>
+
+        <label for="telefon">Telefon</label>
+        <input type="tel" id="telefon" name="telefon" required>
+
+        <label for="email">E-posta</label>
+        <input type="email" id="email" name="email">
+
+        <label for="islem">İşlem Seçiniz</label>
+        <select id="islem" name="islem" required>
+          <option value="">Seçiniz</option>
+          <option>Cilt Bakımı</option>
+          <option>Lazer Epilasyon</option>
+          <option>Manikür ve Pedikür</option>
+          <option>Kaş ve Kirpik Bakımı</option>
+          <option>Profesyonel Makyaj</option>
+          <option>Bölgesel İncelme</option>
+        </select>
+
+        <label for="tarih">Tarih</label>
+        <input type="date" id="tarih" name="tarih" required>
+
+        <label for="saat">Saat</label>
+        <select id="saat" name="saat" required>
+          <option value="">Seçiniz</option>
+          <option>10:00</option>
+          <option>11:00</option>
+          <option>12:00</option>
+          <option>14:00</option>
+          <option>15:00</option>
+          <option>16:00</option>
+          <option>17:00</option>
+        </select>
+
+        <label for="not">Not</label>
+        <textarea id="not" name="not" rows="4"></textarea>
+
+        <button type="submit">Randevu Talebi Gönder</button>
+        <p id="sonuc"></p>
+      </form>
+    </section>
+
+    <section id="kampanyalar">
+      <h2>Kampanyalar</h2>
+
+      <div class="cards">
+        <div class="card">
+          <h3>%20 Cilt Bakımı İndirimi</h3>
+          <p>Cilt yenileme paketinde özel indirim.</p>
+          <button onclick="islemSec('Cilt Bakımı')">Randevu Al</button>
+        </div>
+
+        <div class="card">
+          <h3>2+1 Lazer Paketi</h3>
+          <p>İki bölge lazer alana üçüncü küçük bölge hediye.</p>
+          <button onclick="islemSec('Lazer Epilasyon')">Randevu Al</button>
+        </div>
+
+        <div class="card">
+          <h3>%15 Makyaj İndirimi</h3>
+          <p>Özel gün makyajında hafta içi indirim.</p>
+          <button onclick="islemSec('Profesyonel Makyaj')">Randevu Al</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="islemler">
+      <h2>Güzellik Salonu İşlemleri</h2>
+
+      <div class="cards">
+        <div class="card">
+          <h3>Cilt Bakımı</h3>
+          <p>Derin temizleme, maske ve nemlendirme işlemleri.</p>
+          <button onclick="islemSec('Cilt Bakımı')">Randevu Seç</button>
+        </div>
+
+        <div class="card">
+          <h3>Lazer Epilasyon</h3>
+          <p>Bölgeye göre planlanan epilasyon seansları.</p>
+          <button onclick="islemSec('Lazer Epilasyon')">Randevu Seç</button>
+        </div>
+
+        <div class="card">
+          <h3>Manikür ve Pedikür</h3>
+          <p>El ve ayak bakımı, tırnak şekillendirme.</p>
+          <button onclick="islemSec('Manikür ve Pedikür')">Randevu Seç</button>
+        </div>
+
+        <div class="card">
+          <h3>Kaş ve Kirpik Bakımı</h3>
+          <p>Kaş tasarımı ve kirpik lifting uygulamaları.</p>
+          <button onclick="islemSec('Kaş ve Kirpik Bakımı')">Randevu Seç</button>
+        </div>
+
+        <div class="card">
+          <h3>Profesyonel Makyaj</h3>
+          <p>Düğün, davet ve özel gün makyajı.</p>
+          <button onclick="islemSec('Profesyonel Makyaj')">Randevu Seç</button>
+        </div>
+
+        <div class="card">
+          <h3>Bölgesel İncelme</h3>
+          <p>Vücut bakım ve incelme seansları.</p>
+          <button onclick="islemSec('Bölgesel İncelme')">Randevu Seç</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="iletisim">
+      <h2>İletişim</h2>
+      <p><strong>Adres:</strong> Çağlayan Mahallesi No:108, Muratpaşa / Antalya</p>
+      <p><strong>Telefon:</strong> 0216 555 02 34</p>
+      <p><strong>Çalışma Saatleri:</strong> 10:00 - 20:00</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Luma Güzellik Salonu</p>
+  </footer>
+
+  <script>
+    const firebaseConfig = {
+  apiKey: "AIzaSyCt_3fSfB-kbDVzE9vqCvQfeoNugHVsXWg",
+  authDomain: "proje-97f53.firebaseapp.com",
+  databaseURL: "https://proje-97f53-default-rtdb.firebaseio.com",
+  projectId: "proje-97f53",
+  storageBucket: "proje-97f53.firebasestorage.app",
+  messagingSenderId: "469185817336",
+  appId: "1:469185817336:web:064cb7251e0bf4d6b3690d",
+  measurementId: "G-122J897BF7"
+};
+
+    function sekmeAc(sekmeAdi, buton) {
+      const sekmeler = document.querySelectorAll("main section");
+      const butonlar = document.querySelectorAll("nav button");
+
+      sekmeler.forEach(function(sekme) {
+        sekme.classList.remove("active");
+      });
+
+      butonlar.forEach(function(btn) {
+        btn.classList.remove("active");
+      });
+
+      document.getElementById(sekmeAdi).classList.add("active");
+
+      if (buton) {
+        buton.classList.add("active");
+      }
+    }
+
+    function islemSec(islemAdi) {
+      document.getElementById("islem").value = islemAdi;
+      sekmeAc("randevu");
+    }
+
+    function firebaseHazirMi() {
+      return firebaseConfig.apiKey !== "FIREBASE_API_KEY" &&
+             firebaseConfig.projectId !== "PROJECT_ID" &&
+             firebaseConfig.appId !== "APP_ID";
+    }
+
+    document.getElementById("randevuFormu").addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      const form = event.target;
+      const sonuc = document.getElementById("sonuc");
+
+      const randevu = {
+        ad: form.ad.value,
+        telefon: form.telefon.value,
+        email: form.email.value,
+        islem: form.islem.value,
+        tarih: form.tarih.value,
+        saat: form.saat.value,
+        not: form.not.value,
+        durum: "bekliyor",
+        kayitTarihi: new Date().toISOString()
+      };
+
+      if (!firebaseHazirMi()) {
+        sonuc.textContent = "Demo kayıt alındı. bilgilerini girince kayıtgider.";
+        sonuc.className = "success";
+        form.reset();
+        return;
+      }
+
+      try {
+        const appModul = await import("https://www.gstatic.com/firebasejs/10.12.4/firebase-app.js");
+        const firestoreModul = await import("https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore.js");
+
+        const app = appModul.initializeApp(firebaseConfig);
+        const db = firestoreModul.getFirestore(app);
+
+        await firestoreModul.addDoc(
+          firestoreModul.collection(db, "appointments"),
+          randevu
+        );
+
+        sonuc.textContent = "Randevu talebiniz kaydedildi.";
+        sonuc.className = "success";
+        form.reset();
+      } catch (hata) {
+        sonuc.textContent = " kaydı yapılamadı. Bilgileri kontrol edin.";
+        sonuc.className = "error";
+      }
+    });
+  </script>
+</body>
+</html>
